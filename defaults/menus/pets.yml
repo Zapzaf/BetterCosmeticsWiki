@@ -1,0 +1,31 @@
+# Menu files: see the comment at the top of hats.yml for every option.
+title: "<dark_gray>Pets <gray>(<page>/<pages>)"
+rows: 6
+filler:
+  material: BLACK_STAINED_GLASS_PANE
+  name: " "
+cosmetics:
+  slots: [PET]
+  layout: "10-16, 19-25, 28-34"
+  show-locked: true
+buttons:
+  previous:
+    slot: 45
+    item: { material: ARROW, name: "<gray>Previous page" }
+    actions: ["[PAGE] previous", "[SOUND] item.book.page_turn 0.8 1.0"]
+  back:
+    slot: 48
+    item: { material: OAK_DOOR, name: "<gray>Back" }
+    actions: ["[MENU] main", "[SOUND] ui.button.click 0.6 1.0"]
+  unequip:
+    slot: 49
+    item: { material: BARRIER, name: "<red>Take off", lore: ["<gray>Remove what you wear here."] }
+    actions: ["[UNEQUIP] pet", "[SOUND] entity.item.break 0.5 1.4"]
+  preview:
+    slot: 50
+    item: { material: ARMOR_STAND, name: "<aqua>Preview mirror" }
+    actions: ["[PREVIEW]"]
+  next:
+    slot: 53
+    item: { material: ARROW, name: "<gray>Next page" }
+    actions: ["[PAGE] next", "[SOUND] item.book.page_turn 0.8 1.2"]

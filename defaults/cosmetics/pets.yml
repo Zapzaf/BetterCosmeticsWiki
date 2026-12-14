@@ -1,0 +1,62 @@
+# ---------------------------------------------------------------
+#  Starter pets - vanilla heads and blocks, no resource pack needed.
+#  For a custom model, use item-model / model-data, or a custom item
+#  material: nexo:<id>, oraxen:<id>, itemsadder:<ns>:<id>, craftengine:<ns>:<id>
+#
+#  Pet keys (plus the common keys described in starter.yml)
+#    offset:       [right, up, forward] from the owner's feet; up is above the ground
+#    scale:        size of the item (default 0.6)
+#    hop-height:   how high it hops while walking (0 for none)
+#    hop-speed:    how fast it hops
+#    float-height: above 0 the pet hovers this high instead of walking
+#    nametag:      text above the pet (MiniMessage, <player> = owner's name)
+#
+#  Pets are display entities: no hitbox, no AI, no health. They can't
+#  be hurt, pushed, leashed or lost, and they never block anything.
+# ---------------------------------------------------------------
+
+creeper_buddy:
+  slot: PET
+  name: "<green>Creeper Buddy"
+  description: ["<gray>Follows you everywhere.", "<gray>Promises not to explode."]
+  scale: 0.55
+  item:
+    material: CREEPER_HEAD
+
+piglin_pal:
+  slot: PET
+  name: "<#e8a87c>Piglin Pal"
+  description: ["<gray>Loves gold. Loves you more."]
+  scale: 0.55
+  item:
+    material: PIGLIN_HEAD
+
+slime_pet:
+  slot: PET
+  name: "<green>Bouncy Slime"
+  description: ["<gray>Can't stop hopping."]
+  scale: 0.45
+  hop-height: 0.45
+  hop-speed: 0.35
+  item:
+    material: SLIME_BLOCK
+
+spooky_skull:
+  slot: PET
+  name: "<gray>Spooky Skull"
+  description: ["<gray>Hovers at your side."]
+  scale: 0.5
+  float-height: 0.9
+  item:
+    material: SKELETON_SKULL
+
+baby_dragon:
+  slot: PET
+  name: "<#b388ff>Baby Dragon"
+  description: ["<gray>Flies beside you,", "<gray>name tag included."]
+  scale: 0.45
+  float-height: 1.4
+  offset: [1.1, 0.0, -0.4]
+  nametag: "<light_purple><player>'s Dragon"
+  item:
+    material: DRAGON_HEAD

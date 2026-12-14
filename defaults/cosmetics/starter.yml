@@ -1,0 +1,169 @@
+# ---------------------------------------------------------------
+#  Starter cosmetics - all made from vanilla items, so they work
+#  without a resource pack. With a pack, point "item-model" (1.21.4+)
+#  or "model-data" at your own models.
+#
+#  Common keys
+#    slot:        HELMET | CHESTPLATE | LEGGINGS | BOOTS | MAINHAND | OFFHAND | BACKPACK | BALLOON | PET | TRAIL
+#                 (weapon skins: see weapons.yml)
+#    name:        menu name (MiniMessage); defaults to the item name
+#    description: extra lore lines in menus
+#    permission:  defaults to bettercosmetics.cosmetic.<id> (or unlock it with /bcos give <player> <id>)
+#    dyeable:     players can recolor it (leather / potion / firework star items, or colorable particles)
+#    order:       sort order in menus (lower first)
+#    item:        what is rendered (material, name, lore, model-data, item-model, color, glow, skull-texture...)
+#                 material can be a custom item: nexo:<id>, oraxen:<id>, itemsadder:<ns>:<id>, craftengine:<ns>:<id>
+#    icon:        optional different item for menus
+#
+#  Backpacks: offset [right, up, forward] from the top of the head, scale, show-to-owner,
+#             rotation (degrees; plain vanilla items default to 180 so their front faces out, custom models 0)
+#  Balloons:  offset [right, up, forward] from the feet, scale, show-lead, bob-height, bob-speed
+#  Pets:      see pets.yml
+#  Trails:    particle, style (FEET | AURA | HALO | SPIRAL), color, size, count, spread, speed,
+#             interval. Examples and every option: trails.yml
+# ---------------------------------------------------------------
+
+# ------------------------------------------------------------- hats
+pumpkin_head:
+  slot: HELMET
+  name: "<#ff9f1c>Pumpkin Head"
+  description: ["<gray>A spooky classic."]
+  item:
+    material: CARVED_PUMPKIN
+
+glass_dome:
+  slot: HELMET
+  name: "<aqua>Astronaut Dome"
+  description: ["<gray>One small step..."]
+  item:
+    material: GLASS
+
+royal_crown:
+  slot: HELMET
+  name: "<gold>Royal Crown"
+  description: ["<gray>Fit for a ruler."]
+  item:
+    material: GOLDEN_HELMET
+    glow: true
+    flags: [HIDE_ATTRIBUTES]
+
+dyeable_cap:
+  slot: HELMET
+  name: "<gradient:#ff5f6d:#ffc371>Painter's Cap</gradient>"
+  description: ["<gray>Pick any color you like."]
+  dyeable: true
+  item:
+    material: LEATHER_HELMET
+    color: "#e85d75"
+    flags: [HIDE_ATTRIBUTES, HIDE_DYE]
+
+# ------------------------------------------------------------- outfit
+explorer_jacket:
+  slot: CHESTPLATE
+  name: "<#c08552>Explorer Jacket"
+  dyeable: true
+  item:
+    material: LEATHER_CHESTPLATE
+    color: "#8c5a3c"
+    flags: [HIDE_ATTRIBUTES, HIDE_DYE]
+
+explorer_trousers:
+  slot: LEGGINGS
+  name: "<#c08552>Explorer Trousers"
+  dyeable: true
+  item:
+    material: LEATHER_LEGGINGS
+    color: "#5c4033"
+    flags: [HIDE_ATTRIBUTES, HIDE_DYE]
+
+explorer_boots:
+  slot: BOOTS
+  name: "<#c08552>Explorer Boots"
+  dyeable: true
+  item:
+    material: LEATHER_BOOTS
+    color: "#3b2a20"
+    flags: [HIDE_ATTRIBUTES, HIDE_DYE]
+
+shadow_boots:
+  slot: BOOTS
+  name: "<dark_purple>Shadow Boots"
+  item:
+    material: NETHERITE_BOOTS
+    glow: true
+    flags: [HIDE_ATTRIBUTES]
+
+# ------------------------------------------------------------- off-hand
+lantern:
+  slot: OFFHAND
+  name: "<yellow>Lantern"
+  item:
+    material: LANTERN
+
+soul_lantern:
+  slot: OFFHAND
+  name: "<aqua>Soul Lantern"
+  item:
+    material: SOUL_LANTERN
+
+bouquet:
+  slot: OFFHAND
+  name: "<red>Bouquet"
+  item:
+    material: ROSE_BUSH
+
+spyglass:
+  slot: OFFHAND
+  name: "<#b87333>Captain's Spyglass"
+  item:
+    material: SPYGLASS
+
+# ------------------------------------------------------------- backpacks
+treasure_chest:
+  slot: BACKPACK
+  name: "<gold>Treasure Chest"
+  description: ["<gray>Carry your loot in style."]
+  scale: 0.6
+  offset: [0.0, -0.75, -0.32]
+  item:
+    material: CHEST
+
+ender_pack:
+  slot: BACKPACK
+  name: "<dark_aqua>Ender Pack"
+  scale: 0.6
+  offset: [0.0, -0.75, -0.32]
+  item:
+    material: ENDER_CHEST
+
+barrel_pack:
+  slot: BACKPACK
+  name: "<#a0522d>Barrel Pack"
+  scale: 0.55
+  offset: [0.0, -0.75, -0.32]
+  item:
+    material: BARREL
+
+# ------------------------------------------------------------- balloons
+slime_balloon:
+  slot: BALLOON
+  name: "<green>Slime Balloon"
+  description: ["<gray>Bouncy!"]
+  scale: 0.7
+  item:
+    material: SLIME_BLOCK
+
+honey_balloon:
+  slot: BALLOON
+  name: "<#f6b23c>Honey Balloon"
+  scale: 0.7
+  item:
+    material: HONEY_BLOCK
+
+jack_balloon:
+  slot: BALLOON
+  name: "<#ff9f1c>Jack o'Balloon"
+  scale: 0.7
+  item:
+    material: JACK_O_LANTERN
+

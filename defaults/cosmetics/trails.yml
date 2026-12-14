@@ -1,0 +1,165 @@
+# ---------------------------------------------------------------
+#  Particle trails. Everything here uses slot TRAIL; a player
+#  wears one at a time. Everyone nearby sees it, including the
+#  wearer. Open them in game with /bcos menu trails.
+#
+#  particle:  any particle that needs no extra data (HEART, FLAME,
+#             END_ROD, NOTE, ...), or DUST / ENTITY_EFFECT, which take
+#             a color. Names: https://jd.papermc.io/paper/org/bukkit/Particle.html
+#  style:     FEET    puffs at the feet, only while walking
+#             AURA    a loose cloud around the body
+#             HALO    a ring spinning above the head
+#             SPIRAL  a helix climbing around the body
+#  count:     particles per burst (HALO: points in the ring)
+#  interval:  ticks between bursts (20 ticks = 1 second)
+#  spread:    FEET only: how far puffs scatter (default 0.25)
+#  speed:     particle speed (default 0)
+#  color:     DUST and ENTITY_EFFECT only: "#rrggbb"
+#  size:      DUST only: dot size (default 1.0)
+#  dyeable:   true lets players pick the color (DUST and ENTITY_EFFECT)
+#  item:      the icon shown in the menu
+# ---------------------------------------------------------------
+
+# ------------------------------------------------------------- aura
+hearts:
+  slot: TRAIL
+  name: "<red>Lovestruck"
+  description: ["<gray>Hearts, now and then."]
+  particle: HEART
+  style: AURA
+  count: 1
+  interval: 10
+  item:
+    material: RED_DYE
+
+cherry_petals:
+  slot: TRAIL
+  name: "<#ffb7c5>Cherry Petals"
+  description: ["<gray>Petals drifting around you."]
+  particle: CHERRY_LEAVES
+  style: AURA
+  count: 2
+  interval: 3
+  item:
+    material: PINK_PETALS
+
+potion_swirl:
+  slot: TRAIL
+  name: "<light_purple>Potion Swirl"
+  description: ["<gray>Dye it any color."]
+  dyeable: true
+  particle: ENTITY_EFFECT
+  color: "#c27ba0"
+  style: AURA
+  count: 3
+  interval: 3
+  item:
+    material: POTION
+    color: "#c27ba0"
+
+enchanted:
+  slot: TRAIL
+  name: "<aqua>Enchanted"
+  description: ["<gray>Runes from the enchanting table."]
+  particle: ENCHANT
+  style: AURA
+  count: 6
+  interval: 2
+  item:
+    material: ENCHANTED_BOOK
+
+# ------------------------------------------------------------- feet
+flame_steps:
+  slot: TRAIL
+  name: "<#ff6b35>Flame Steps"
+  description: ["<gray>Leave fire where you walk."]
+  particle: FLAME
+  style: FEET
+  count: 2
+  spread: 0.15
+  interval: 2
+  item:
+    material: BLAZE_POWDER
+
+soul_steps:
+  slot: TRAIL
+  name: "<#5ec8f0>Soul Steps"
+  description: ["<gray>Blue flames from the Soul Sand Valley."]
+  particle: SOUL_FIRE_FLAME
+  style: FEET
+  count: 2
+  spread: 0.15
+  interval: 2
+  item:
+    material: SOUL_TORCH
+
+snow_steps:
+  slot: TRAIL
+  name: "<white>Snow Steps"
+  description: ["<gray>A flurry at every step."]
+  particle: SNOWFLAKE
+  style: FEET
+  count: 3
+  spread: 0.2
+  interval: 2
+  item:
+    material: SNOWBALL
+
+lucky_steps:
+  slot: TRAIL
+  name: "<green>Lucky Steps"
+  description: ["<gray>Green sparkles, like a happy villager."]
+  particle: HAPPY_VILLAGER
+  style: FEET
+  count: 2
+  spread: 0.25
+  interval: 3
+  item:
+    material: EMERALD
+
+# ------------------------------------------------------------- halo
+angel_halo:
+  slot: TRAIL
+  name: "<white>Angel Halo"
+  description: ["<gray>A ring of light above your head."]
+  particle: END_ROD
+  style: HALO
+  count: 6
+  interval: 4
+  item:
+    material: END_ROD
+
+music_halo:
+  slot: TRAIL
+  name: "<#ffd166>Music Halo"
+  description: ["<gray>Notes circling your head."]
+  particle: NOTE
+  style: HALO
+  count: 4
+  interval: 6
+  item:
+    material: NOTE_BLOCK
+
+# ------------------------------------------------------------- spiral
+color_spiral:
+  slot: TRAIL
+  name: "<rainbow>Color Spiral</rainbow>"
+  description: ["<gray>Dye it any color."]
+  dyeable: true
+  particle: DUST
+  color: "#7f5af0"
+  size: 1.2
+  style: SPIRAL
+  interval: 1
+  item:
+    material: AMETHYST_SHARD
+
+spark_spiral:
+  slot: TRAIL
+  name: "<yellow>Spark Spiral"
+  description: ["<gray>Crackling like a lightning rod."]
+  particle: ELECTRIC_SPARK
+  style: SPIRAL
+  interval: 1
+  item:
+    material: LIGHTNING_ROD

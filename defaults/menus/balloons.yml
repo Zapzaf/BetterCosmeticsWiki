@@ -1,0 +1,41 @@
+# title         MiniMessage; tags: <player> <page> <pages> <equipped_count> <unlocked_count> <total_count> <visibility>
+#               and %placeholders% when PlaceholderAPI is installed
+# rows          1-6
+# permission    optional permission to open
+# filler        optional item placed in every empty slot
+# cosmetics     slots: which cosmetic slots to list (or [ALL]); layout: where to put them; show-locked
+#               left-click equips/unequips, right-click (or shift-click) dyes an equipped dyeable cosmetic
+# buttons       slot / slots, item, actions, left-actions, right-actions, permission
+#               actions: [MENU] id, [CLOSE], [PAGE] next|previous, [SOUND] key vol pitch, [MESSAGE] text,
+#                        [PLAYER] cmd, [CONSOLE] cmd, [EQUIP] id, [UNEQUIP] slot|all, [HIDE], [SHOW],
+#                        [TOGGLE], [PREVIEW], [REFRESH]
+title: "<dark_gray>Balloons <gray>(<page>/<pages>)"
+rows: 6
+filler:
+  material: BLACK_STAINED_GLASS_PANE
+  name: " "
+cosmetics:
+  slots: [BALLOON]
+  layout: "10-16, 19-25, 28-34"
+  show-locked: true
+buttons:
+  previous:
+    slot: 45
+    item: { material: ARROW, name: "<gray>Previous page" }
+    actions: ["[PAGE] previous", "[SOUND] item.book.page_turn 0.8 1.0"]
+  back:
+    slot: 48
+    item: { material: OAK_DOOR, name: "<gray>Back" }
+    actions: ["[MENU] main", "[SOUND] ui.button.click 0.6 1.0"]
+  unequip:
+    slot: 49
+    item: { material: BARRIER, name: "<red>Take off", lore: ["<gray>Remove what you wear here."] }
+    actions: ["[UNEQUIP] balloon", "[SOUND] entity.item.break 0.5 1.4"]
+  preview:
+    slot: 50
+    item: { material: ARMOR_STAND, name: "<aqua>Preview mirror" }
+    actions: ["[PREVIEW]"]
+  next:
+    slot: 53
+    item: { material: ARROW, name: "<gray>Next page" }
+    actions: ["[PAGE] next", "[SOUND] item.book.page_turn 0.8 1.2"]

@@ -1,0 +1,61 @@
+# Menu files: see the comment at the top of hats.yml for every option.
+title: "<dark_gray>Cosmetics"
+rows: 5
+filler:
+  material: GRAY_STAINED_GLASS_PANE
+  name: " "
+buttons:
+  profile:
+    slot: 4
+    item:
+      material: PLAYER_HEAD
+      skull-owner: "{player}"
+      name: "<gradient:#7f5af0:#2cb67d><player></gradient>"
+      lore:
+        - "<gray>Wearing: <white><equipped_count></white>"
+        - "<gray>Unlocked: <white><unlocked_count></white><dark_gray>/<total_count>"
+        - "<gray>Visibility: <visibility>"
+  hats:
+    slot: 19
+    item: { material: CARVED_PUMPKIN, name: "<#ff9f1c>Hats", lore: ["<gray>Things to wear on your head."] }
+    actions: ["[MENU] hats", "[SOUND] ui.button.click 0.6 1.2"]
+  outfits:
+    slot: 20
+    item: { material: LEATHER_CHESTPLATE, name: "<#c08552>Outfits", lore: ["<gray>Chestplates, leggings and boots."], flags: [HIDE_ATTRIBUTES] }
+    actions: ["[MENU] outfits", "[SOUND] ui.button.click 0.6 1.2"]
+  offhand:
+    slot: 21
+    item: { material: LANTERN, name: "<yellow>Off-hand", lore: ["<gray>Something to hold."] }
+    actions: ["[MENU] offhand", "[SOUND] ui.button.click 0.6 1.2"]
+  backpacks:
+    slot: 23
+    item: { material: CHEST, name: "<gold>Backpacks", lore: ["<gray>Worn on your back."] }
+    actions: ["[MENU] backpacks", "[SOUND] ui.button.click 0.6 1.2"]
+  balloons:
+    slot: 24
+    item: { material: SLIME_BLOCK, name: "<green>Balloons", lore: ["<gray>They follow you around."] }
+    actions: ["[MENU] balloons", "[SOUND] ui.button.click 0.6 1.2"]
+  pets:
+    slot: 22
+    item: { material: BONE, name: "<#e8a87c>Pets", lore: ["<gray>A little friend at your side."] }
+    actions: ["[MENU] pets", "[SOUND] ui.button.click 0.6 1.2"]
+  trails:
+    slot: 25
+    item: { material: BLAZE_POWDER, name: "<#ff6b35>Trails", lore: ["<gray>Particles that follow you."] }
+    actions: ["[MENU] trails", "[SOUND] ui.button.click 0.6 1.2"]
+  weapons:
+    slot: 31
+    item: { material: DIAMOND_SWORD, name: "<#5ec8f0>Weapons", lore: ["<gray>Skins for swords, axes, bows, shields and more,", "<gray>and items to hold in your hand.", "<gray>Others see the skin; your weapon stays real."], flags: [HIDE_ATTRIBUTES] }
+    actions: ["[MENU] weapons", "[SOUND] ui.button.click 0.6 1.2"]
+  preview:
+    slot: 38
+    item: { material: ARMOR_STAND, name: "<aqua>Preview mirror", lore: ["<gray>See yourself from the outside."] }
+    actions: ["[PREVIEW]"]
+  visibility:
+    slot: 40
+    item: { material: ENDER_EYE, name: "<white>Visibility: <visibility>", lore: ["<gray>Click to show or hide your cosmetics."] }
+    actions: ["[TOGGLE]", "[SOUND] ui.button.click 0.6 1.0"]
+  clear:
+    slot: 42
+    item: { material: BARRIER, name: "<red>Take everything off" }
+    actions: ["[UNEQUIP] all", "[SOUND] entity.item.break 0.5 1.4"]

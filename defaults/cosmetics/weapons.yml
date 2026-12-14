@@ -1,0 +1,129 @@
+# ---------------------------------------------------------------
+#  Weapon skins and held items.
+#
+#  Weapon skins: other players see the skin in place of the real
+#  weapon, only while that kind of weapon is held (in either hand).
+#  The real weapon keeps all its stats, enchantments and durability,
+#  and its owner always sees the real one in their own hand.
+#
+#  Slots: SWORD | AXE | MACE | SPEAR | TRIDENT | BOW | CROSSBOW | SHIELD
+#  (SPEAR needs Minecraft 1.21.11+.) A player can wear one skin per slot.
+#
+#  MAINHAND: an item shown in the main hand, like an HMCCosmetics
+#  main-hand cosmetic. By default it only shows while the hand is empty,
+#  so it never hides the block or tool someone is holding (see
+#  require-empty-slot in config.yml). A weapon skin wins over it.
+#
+#  These examples use vanilla items. With a resource pack, keep the
+#  weapon's own material and add item-model (1.21.4+) or model-data:
+#
+#    void_blade:
+#      slot: SWORD
+#      item:
+#        material: NETHERITE_SWORD
+#        item-model: "mypack:void_blade"
+#
+#  Bows, crossbows, tridents and shields: keep the same material (BOW,
+#  CROSSBOW, TRIDENT, SHIELD) so drawing, charging, throwing and
+#  blocking still animate. Custom items from Nexo, Oraxen, ItemsAdder
+#  and CraftEngine work too (see the header of starter.yml).
+#
+#  copy-enchant-glint in config.yml adds the glint when the real
+#  weapon is enchanted.
+# ---------------------------------------------------------------
+
+# ------------------------------------------------------------- swords
+blaze_blade:
+  slot: SWORD
+  name: "<#ff9f1c>Blaze Blade"
+  description: ["<gray>A rod of living flame."]
+  item:
+    material: BLAZE_ROD
+
+breeze_staff:
+  slot: SWORD
+  name: "<#9ad1d4>Breeze Staff"
+  description: ["<gray>Light as the wind."]
+  item:
+    material: BREEZE_ROD
+
+bone_club:
+  slot: SWORD
+  name: "<white>Bone Club"
+  description: ["<gray>Simple. Effective."]
+  item:
+    material: BONE
+
+gilded_blade:
+  slot: SWORD
+  name: "<gold>Gilded Blade"
+  description: ["<gray>Gold that never dulls."]
+  item:
+    material: GOLDEN_SWORD
+    glow: true
+
+# ------------------------------------------------------------- axes
+gilded_axe:
+  slot: AXE
+  name: "<gold>Gilded Axe"
+  item:
+    material: GOLDEN_AXE
+    glow: true
+
+# ------------------------------------------------------------- bows
+starlight_bow:
+  slot: BOW
+  name: "<#c7b8ff>Starlight Bow"
+  description: ["<gray>Shimmers as you draw."]
+  item:
+    material: BOW
+    glow: true
+
+starlight_crossbow:
+  slot: CROSSBOW
+  name: "<#c7b8ff>Starlight Crossbow"
+  item:
+    material: CROSSBOW
+    glow: true
+
+# ------------------------------------------------------------- shields
+royal_shield:
+  slot: SHIELD
+  name: "<gold>Royal Shield"
+  description: ["<gray>Blue and gold, fit for a king."]
+  item:
+    material: SHIELD
+    base-color: BLUE
+    patterns: [border:yellow, rhombus:yellow, flower:blue]
+
+creeper_shield:
+  slot: SHIELD
+  name: "<green>Creeper Shield"
+  item:
+    material: SHIELD
+    base-color: LIME
+    patterns: [creeper:black, border:green]
+
+knight_shield:
+  slot: SHIELD
+  name: "<red>Knight's Shield"
+  item:
+    material: SHIELD
+    base-color: WHITE
+    patterns: [cross:red, border:gray]
+
+# ------------------------------------------------------------- held items (MAINHAND)
+rose_bouquet:
+  slot: MAINHAND
+  name: "<red>Rose Bouquet"
+  description: ["<gray>For someone special."]
+  item:
+    material: ROSE_BUSH
+
+wizard_wand:
+  slot: MAINHAND
+  name: "<light_purple>Wizard's Wand"
+  description: ["<gray>Sparkles, does nothing."]
+  item:
+    material: STICK
+    glow: true

@@ -1,0 +1,117 @@
+# ---------------------------------------------------------------
+#  BetterCosmetics - configuration
+#  Cosmetics live in cosmetics/*.yml, menus in menus/*.yml,
+#  all text in messages.yml. Apply changes with /bcos reload.
+# ---------------------------------------------------------------
+
+# Where player cosmetics are saved. Changing this needs a full restart, not /bcos reload.
+storage:
+  # sqlite: a file in this folder (plugins/BetterCosmetics/data.db). Nothing to set up.
+  # mysql:  a MySQL or MariaDB server. Use this to share cosmetics across servers on a network.
+  #         After switching, run /bcos migrate once to copy existing data.db into MySQL.
+  type: sqlite
+  mysql:
+    host: localhost
+    port: 3306
+    database: minecraft
+    username: root
+    password: ""
+    # Lets several plugins or networks share one database.
+    table-prefix: bettercosmetics_
+    use-ssl: false
+    # Connections kept open (2-20).
+    pool-size: 4
+    # Extra JDBC connection properties, e.g. serverTimezone: UTC
+    properties: {}
+
+# Menu opened by /bcos with no arguments (file name in menus/ without .yml).
+default-menu: main
+
+# How /bcos give and /bcos revoke unlock cosmetics for a player.
+#   A command (the default, for LuckPerms): run from the console to hand out the cosmetic's
+#       permission. If the command is unknown (no LuckPerms), the built-in unlocks are used instead.
+#   "" uses the built-in unlock system: BetterCosmetics saves the unlock itself (SQLite or MySQL),
+#       without LuckPerms or any other permission plugin.
+#   Placeholders: <player> (name), <uuid>, <permission> (the cosmetic's permission), <cosmetic> (its id).
+#   The %player% style (%player%, %uuid%, %permission%, %cosmetic%) works too.
+give-cosmetic-command: "lp user <player> permission set <permission> true"
+revoke-cosmetic-command: "lp user <player> permission unset <permission>"
+
+cosmetics:
+  # When true, a player can only wear cosmetics they unlocked: given to them with
+  # /bcos give <player> <cosmetic>, or through the permission bettercosmetics.cosmetic.<id>
+  # (or the cosmetic's own "permission"). bettercosmetics.cosmetic.* unlocks everything.
+  # When false, everyone can wear everything.
+  require-permissions: true
+  # Take off cosmetics a player lost access to while they were offline.
+  recheck-permissions-on-join: true
+  # Take all cosmetics off on death (bettercosmetics.keep-on-death bypasses).
+  unequip-on-death: false
+  # How often (in ticks) equipment cosmetics are re-sent and hide rules re-checked.
+  # Lower = more robust against other plugins, slightly more network traffic.
+  refresh-period: 20
+  # Cosmetics are hidden in these worlds.
+  disabled-worlds:
+    - example_minigame_world
+  # Cosmetics are hidden in these game modes.
+  hidden-gamemodes:
+    - SPECTATOR
+  # Hide cosmetics while the player has the invisibility effect.
+  hide-when-invisible: true
+  # Hide cosmetics while a vanish plugin (SuperVanish, PremiumVanish, Essentials...) marks the player vanished.
+  hide-when-vanished: true
+  # Players see their own hat, armor and off-hand cosmetics too (in third person and in the inventory).
+  # Never in spectator, never over a real elytra or off-hand item, and never a pumpkin overlay.
+  show-own-equipment: true
+  # Also in creative. There a cosmetic only shows over an EMPTY slot (a real helmet stays visible), and
+  # display items are tagged: any attempt to take one into the inventory is refused, and a copy that is
+  # dropped or lands in an inventory is deleted. Set false to show nothing to yourself in creative.
+  show-own-equipment-in-creative: true
+  # Players see their own weapon skins in their hand and hotbar (survival and adventure only; needs
+  # show-own-equipment). The real weapon is still what gets used: the skin only changes how it looks.
+  show-own-weapon-skins: true
+  # Show the enchantment glint on a cosmetic when the real item underneath is enchanted.
+  copy-enchant-glint: true
+  # Only show the cosmetic when the real slot is empty.
+  require-empty-slot:
+    helmet: false
+    chestplate: false
+    leggings: false
+    boots: false
+    mainhand: true
+    offhand: true
+
+backpack:
+  # Whether players see their own backpack (in third person, F5). Other players always see it.
+  # Each cosmetic can override this with "show-to-owner".
+  show-to-owner: true
+  # Extra space, in blocks, between the back and every backpack so it never sinks into armor or a
+  # chestplate. Added on top of each backpack's own offset. 0 = flat against the back.
+  gap: 0.12
+
+balloon:
+  # 0.01 - 1.0: how quickly balloons catch up with their owner (1 = instantly).
+  follow-speed: 0.25
+  # Balloons jump straight to the owner when further away than this many blocks.
+  snap-distance: 6.0
+
+pet:
+  # 0.01 - 1.0: how quickly pets catch up with their owner (1 = instantly).
+  follow-speed: 0.2
+  # Pets jump straight to the owner when further away than this many blocks.
+  snap-distance: 10.0
+
+menu:
+  # Ignore clicks that come faster than this (milliseconds).
+  click-cooldown-ms: 150
+
+# The preview mirror: a mannequin with your skin and cosmetics, visible only to you.
+preview:
+  enabled: true
+  # Blocks in front of the player.
+  distance: 2.5
+  duration-seconds: 60
+  # Degrees per tick.
+  rotate-speed: 2.0
+  # The preview ends when the player walks further than this from where it started.
+  max-walk-distance: 6.0
