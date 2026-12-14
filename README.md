@@ -102,6 +102,11 @@ Placeholders: `<player>`, `<uuid>`, `<permission>` (the cosmetic's permission) a
 
 Set `cosmetics.require-permissions: false` to unlock everything for everyone.
 
+Locked cosmetics are shown in the menus (marked as locked) so players can see what they could get. Set
+`menu.hide-locked-cosmetics: true` to hide them from every menu and from `/bcos list`, so players
+only see what they have unlocked. One menu can also hide them on its own with `show-locked: false`
+under `cosmetics`.
+
 ## Storage: SQLite or MySQL
 
 SQLite is the default and needs no setup. To share cosmetics across servers on a network, point

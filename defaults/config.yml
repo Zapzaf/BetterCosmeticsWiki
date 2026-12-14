@@ -104,6 +104,10 @@ pet:
 menu:
   # Ignore clicks that come faster than this (milliseconds).
   click-cooldown-ms: 150
+  # Hide cosmetics a player has not unlocked (no permission and not given with /bcos give) from every
+  # menu and from /bcos list. false = show them as locked, so players can see what they could get.
+  # A single menu can also hide them on its own with "show-locked: false" under "cosmetics".
+  hide-locked-cosmetics: false
 
 # The preview mirror: a mannequin with your skin and cosmetics, visible only to you.
 preview:
