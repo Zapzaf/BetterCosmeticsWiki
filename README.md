@@ -5,7 +5,7 @@ outfits, weapon skins, hand items, backpacks, balloons, pets and particle trails
 and a preview mirror. It uses the Paper API alone: no NMS, no packet library, no other plugin
 required.
 
-- **Download:** Spigot page coming soon <!-- SPIGOT_LINK -->
+- **Download:** [BetterCosmetics on Spigot](https://www.spigotmc.org/resources/bettercosmetics.141472/)
 - **Questions, suggestions and bug reports:** [Discord](https://discord.gg/uEtWwAy9GY)
 - **Default files:** every config, cosmetic and menu file the plugin creates is in [`defaults/`](defaults/).
 

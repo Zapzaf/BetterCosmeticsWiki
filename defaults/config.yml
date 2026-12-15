@@ -70,6 +70,9 @@ cosmetics:
   # Players see their own weapon skins in their hand and hotbar (survival and adventure only; needs
   # show-own-equipment). The real weapon is still what gets used: the skin only changes how it looks.
   show-own-weapon-skins: true
+  # Armor and weapons from Nexo, Oraxen, ItemsAdder or CraftEngine keep their own look: a cosmetic or
+  # weapon skin is not drawn over them. Set to false to let cosmetics cover custom items too.
+  keep-custom-items: true
   # Show the enchantment glint on a cosmetic when the real item underneath is enchanted.
   copy-enchant-glint: true
   # Only show the cosmetic when the real slot is empty.
@@ -119,3 +122,10 @@ preview:
   rotate-speed: 2.0
   # The preview ends when the player walks further than this from where it started.
   max-walk-distance: 6.0
+
+# Tells the console and admins (permission bettercosmetics.update-notify, ops by default) when a newer
+# version of BetterCosmetics is out, with the download link. Admins are told when they join.
+update-checker:
+  enabled: true
+  # Hours between checks.
+  interval-hours: 6

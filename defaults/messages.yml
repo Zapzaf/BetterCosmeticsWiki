@@ -82,3 +82,5 @@ dye-menu:
   reset: "<aqua>Reset color"
   back: "<gray>Back"
   custom-hint: "<gray>Any color: <white>/bcos dye <slot> #rrggbb"
+
+update-available: "<prefix><yellow>BetterCosmetics <white><latest></white> is out (this server runs <white><current></white>). Please download it: <aqua><u><url></u></aqua>"
