@@ -67,6 +67,7 @@ The base command is `/bettercosmetics`, also available as `/bcos`, `/cosmetics` 
 | `/bcos unequip <slot\|all> [player]` | `bettercosmetics.command.unequip` | everyone |
 | `/bcos dye <slot> [#color\|reset]` | `bettercosmetics.command.dye` | everyone |
 | `/bcos hide \| show \| toggle [player]` | `bettercosmetics.command.<sub>` | everyone |
+| `/bcos hideothers [on\|off]` | `bettercosmetics.command.hideothers` | everyone |
 | `/bcos preview` | `bettercosmetics.command.preview` | everyone |
 | `/bcos list [slot]` | `bettercosmetics.command.list` | everyone |
 | `/bcos info [player]` | `bettercosmetics.command.info` | op |
@@ -77,6 +78,10 @@ The base command is `/bettercosmetics`, also available as `/bcos`, `/cosmetics` 
 
 Acting on another player needs `bettercosmetics.command.<sub>.other` (op by default). An admin who
 equips a cosmetic on another player skips that player's unlock check.
+
+`/bcos hideothers` (or the spyglass button in the main menu) stops a player seeing anyone else's
+cosmetics: they see real armor and weapons, and no backpacks, balloons, pets or trails. Everyone else
+still sees them as usual. The choice is saved with the player and kept after they log out.
 
 ## Unlocking cosmetics
 

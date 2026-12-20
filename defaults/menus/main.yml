@@ -48,14 +48,18 @@ buttons:
     item: { material: DIAMOND_SWORD, name: "<#5ec8f0>Weapons", lore: ["<gray>Skins for swords, axes, bows, shields and more,", "<gray>and items to hold in your hand.", "<gray>Others see the skin; your weapon stays real."], flags: [HIDE_ATTRIBUTES] }
     actions: ["[MENU] weapons", "[SOUND] ui.button.click 0.6 1.2"]
   preview:
-    slot: 38
+    slot: 37
     item: { material: ARMOR_STAND, name: "<aqua>Preview mirror", lore: ["<gray>See yourself from the outside."] }
     actions: ["[PREVIEW]"]
   visibility:
-    slot: 40
+    slot: 39
     item: { material: ENDER_EYE, name: "<white>Visibility: <visibility>", lore: ["<gray>Click to show or hide your cosmetics."] }
     actions: ["[TOGGLE]", "[SOUND] ui.button.click 0.6 1.0"]
+  others:
+    slot: 41
+    item: { material: SPYGLASS, name: "<white>Others' cosmetics: <others>", lore: ["<gray>Click to show or hide other", "<gray>players' cosmetics, just for you."] }
+    actions: ["[HIDEOTHERS]", "[SOUND] ui.button.click 0.6 1.0"]
   clear:
-    slot: 42
+    slot: 43
     item: { material: BARRIER, name: "<red>Take everything off" }
     actions: ["[UNEQUIP] all", "[SOUND] entity.item.break 0.5 1.4"]
