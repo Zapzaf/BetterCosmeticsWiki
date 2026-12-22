@@ -17,7 +17,7 @@ filler:
   name: " "
 cosmetics:
   # One skin per weapon type can be worn at the same time, plus one main-hand item.
-  slots: [MAINHAND, SWORD, AXE, MACE, SPEAR, TRIDENT, BOW, CROSSBOW, SHIELD, FISHING_ROD]
+  slots: [MAINHAND, SWORD, AXE, MACE, SPEAR, TRIDENT, BOW, CROSSBOW, SHIELD]
   layout: "10-16, 19-25, 28-34, 37-43"
   show-locked: true
 buttons:
@@ -33,7 +33,7 @@ buttons:
     slot: 49
     item: { material: BARRIER, name: "<red>Take off all weapon skins and held items" }
     actions: ["[UNEQUIP] mainhand", "[UNEQUIP] sword", "[UNEQUIP] axe", "[UNEQUIP] mace", "[UNEQUIP] spear", "[UNEQUIP] trident",
-              "[UNEQUIP] bow", "[UNEQUIP] crossbow", "[UNEQUIP] shield", "[UNEQUIP] fishing_rod", "[SOUND] entity.item.break 0.5 1.4"]
+              "[UNEQUIP] bow", "[UNEQUIP] crossbow", "[UNEQUIP] shield", "[SOUND] entity.item.break 0.5 1.4"]
   preview:
     slot: 50
     item: { material: ARMOR_STAND, name: "<aqua>Preview mirror", lore: ["<gray>Hold a weapon to see its skin."] }

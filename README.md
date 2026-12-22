@@ -209,7 +209,8 @@ carry a font, so for a glyph outside the `minecraft:default` font `%bettercosmet
 
 ### Fishing rods
 
-Fishing rod skins (`slot: FISHING_ROD`, examples in [`cosmetics/fishing_rods.yml`](defaults/cosmetics/fishing_rods.yml)) are on by default;
+Fishing rod skins (`slot: FISHING_ROD`, examples in [`cosmetics/fishing_rods.yml`](defaults/cosmetics/fishing_rods.yml)) have their own menu,
+`/bcos menu fishing_rods`, and are on by default;
 `cosmetics.fishing-rod-skins: false` turns them off. Keep `material: FISHING_ROD` and change the look with
 `item-model` or `model-data`, or the game draws the line from the wrong hand.
 
@@ -317,8 +318,7 @@ Replace the jar and restart. Your files are brought up to date by themselves, at
 `/bcos reload`:
 
 - `config.yml` and `messages.yml` get the options they are missing, with their comments.
-- New example files are added, and `menus/main.yml` and `menus/weapons.yml` get the buttons and slots of
-  new features. Each is added once, in a free slot, so a button you remove stays removed.
+- New example files are added, and `menus/main.yml` gets the buttons of new features. Each is added once, in a free slot, so a button you remove stays removed.
 - Small mistakes are repaired: tabs, and numbers or true/false in quotes. Anything else is reported in
   the console with the file and line, and the file is left alone.
 

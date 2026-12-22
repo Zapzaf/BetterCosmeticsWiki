@@ -56,13 +56,9 @@ shields:
   name: "<gold>Shields"
   order: 4
   item: { material: SHIELD }
-fishing_rods:
-  name: "<#4cc9f0>Fishing rods"
-  order: 5
-  item: { material: FISHING_ROD }
 held_items:
   name: "<light_purple>Held items"
-  order: 6
+  order: 5
   item: { material: ROSE_BUSH }
 
 # ------------------------------------------------------------- trails

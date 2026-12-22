@@ -45,12 +45,12 @@ buttons:
     actions: ["[MENU] trails", "[SOUND] ui.button.click 0.6 1.2"]
   weapons:
     slot: 31
-    item: { material: DIAMOND_SWORD, name: "<#5ec8f0>Weapons", lore: ["<gray>Skins for swords, bows, shields, fishing rods and more,", "<gray>and items to hold in your hand.", "<gray>Others see the skin; your weapon stays real."], flags: [HIDE_ATTRIBUTES] }
+    item: { material: DIAMOND_SWORD, name: "<#5ec8f0>Weapons", lore: ["<gray>Skins for swords, bows, shields and more,", "<gray>and items to hold in your hand.", "<gray>Others see the skin; your weapon stays real."], flags: [HIDE_ATTRIBUTES] }
     actions: ["[MENU] weapons", "[SOUND] ui.button.click 0.6 1.2"]
   fishing_rods:
     slot: 29
     item: { material: FISHING_ROD, name: "<#4cc9f0>Fishing rods", lore: ["<gray>Skins for the rod you fish with."] }
-    actions: ["[MENU] weapons:fishing_rods", "[SOUND] ui.button.click 0.6 1.2"]
+    actions: ["[MENU] fishing_rods", "[SOUND] ui.button.click 0.6 1.2"]
   tags:
     slot: 33
     item: { material: NAME_TAG, name: "<#ffd166>Tags", lore: ["<gray>Shown next to your name in chat."] }
