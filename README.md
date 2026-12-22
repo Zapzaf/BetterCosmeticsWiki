@@ -313,10 +313,18 @@ the color.
 
 ## Updating
 
-Replace the jar and restart. Config settings added in a newer version use their defaults until you
-add them to `config.yml`; settings you already have are never changed. New default cosmetic and menu
-files are installed automatically, but your own `menus/main.yml` is not edited: when a new menu
-arrives (such as `menus/weapons.yml`), the startup log prints a button to paste into it.
+Replace the jar and restart. Your files are brought up to date by themselves, at startup and on
+`/bcos reload`:
+
+- `config.yml` and `messages.yml` get the options they are missing, with their comments.
+- New example files are added, and `menus/main.yml` and `menus/weapons.yml` get the buttons and slots of
+  new features. Each is added once, in a free slot, so a button you remove stays removed.
+- Small mistakes are repaired: tabs, and numbers or true/false in quotes. Anything else is reported in
+  the console with the file and line, and the file is left alone.
+
+Your own values, comments and layout are not changed, and texts you already have in `messages.yml` keep
+their wording. Before a file is changed, the old one is copied to `backups/`. Set `update-files: false` in
+`config.yml` to turn this off.
 
 The plugin checks for a newer version every 6 hours (`update-checker` in `config.yml`). When one is
 out, the console says so, and players with `bettercosmetics.update-notify` (ops by default) get a

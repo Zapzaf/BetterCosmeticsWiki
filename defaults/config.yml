@@ -24,6 +24,10 @@ storage:
     # Extra JDBC connection properties, e.g. serverTimezone: UTC
     properties: {}
 
+# After an update, add new options to config.yml and messages.yml and new buttons to the menus, and repair
+# small mistakes such as tabs. Your own values are never changed, and the old file is kept in backups/.
+update-files: true
+
 # Menu opened by /bcos with no arguments (file name in menus/ without .yml).
 default-menu: main
 
