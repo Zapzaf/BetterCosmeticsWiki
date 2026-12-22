@@ -1,12 +1,13 @@
-# title         MiniMessage; tags: <player> <page> <pages> <equipped_count> <unlocked_count> <total_count> <visibility>
+# title         MiniMessage; tags: <player> <page> <pages> <equipped_count> <unlocked_count> <total_count> <visibility> <subcategory>
 #               and %placeholders% when PlaceholderAPI is installed
 # rows          1-6
 # permission    optional permission to open
 # filler        optional item placed in every empty slot
-# cosmetics     slots: which cosmetic slots to list (or [ALL]); layout: where to put them; show-locked
+# cosmetics     slots: which cosmetic slots to list (or [ALL]); layout: where to put them; show-locked;
+#               subcategory-slots: where subcategory tabs go (default "1-7", [] for none; see subcategories.yml)
 #               left-click equips/unequips, right-click (or shift-click) dyes an equipped dyeable cosmetic
 # buttons       slot / slots, item, actions, left-actions, right-actions, permission
-#               actions: [MENU] id, [CLOSE], [PAGE] next|previous, [SOUND] key vol pitch, [MESSAGE] text,
+#               actions: [MENU] id (or id:subcategory), [CLOSE], [PAGE] next|previous, [SOUND] key vol pitch, [MESSAGE] text,
 #                        [PLAYER] cmd, [CONSOLE] cmd, [EQUIP] id, [UNEQUIP] slot|all, [HIDE], [SHOW],
 #                        [TOGGLE], [PREVIEW], [REFRESH]
 title: "<dark_gray>Balloons <gray>(<page>/<pages>)"

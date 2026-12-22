@@ -73,6 +73,8 @@ cosmetics:
   # Armor and weapons from Nexo, Oraxen, ItemsAdder or CraftEngine keep their own look: a cosmetic or
   # weapon skin is not drawn over them. Set to false to let cosmetics cover custom items too.
   keep-custom-items: true
+  # Fishing rod skins (slot FISHING_ROD). false = not shown on held rods and not listed in menus.
+  fishing-rod-skins: true
   # Show the enchantment glint on a cosmetic when the real item underneath is enchanted.
   copy-enchant-glint: true
   # Only show the cosmetic when the real slot is empty.
@@ -111,6 +113,15 @@ menu:
   # menu and from /bcos list. false = show them as locked, so players can see what they could get.
   # A single menu can also hide them on its own with "show-locked: false" under "cosmetics".
   hide-locked-cosmetics: false
+
+# Chat tags (cosmetics/tags.yml). Put %bettercosmetics_tags% in your chat plugin's format to show them;
+# needs PlaceholderAPI.
+tags:
+  # false = the placeholder is always empty and tags are not listed in menus.
+  enabled: true
+  # What the placeholder returns for a player with a tag (MiniMessage). <tag> is the tag; the space keeps
+  # it apart from the player's name. Players without a tag get nothing, so no stray space is left.
+  format: "<tag> "
 
 # The preview mirror: a mannequin with your skin and cosmetics, visible only to you.
 preview:

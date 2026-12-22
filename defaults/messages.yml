@@ -25,7 +25,7 @@ cosmetic-unequipped: "<prefix><yellow>Removed <cosmetic><yellow>."
 equipped-other: "<prefix><green>Equipped <cosmetic> <green>on <white><player></white>."
 unequipped-all: "<prefix><yellow>Removed <white><count></white> cosmetic(s)."
 slot-empty: "<prefix><gray>Nothing is worn in the <white><slot></white> slot."
-invalid-slot: "<prefix><red><white><input></white> is not a slot. Use helmet, chestplate, leggings, boots, mainhand, offhand, sword, axe, mace, spear, trident, bow, crossbow, shield, backpack, balloon, pet or trail."
+invalid-slot: "<prefix><red><white><input></white> is not a slot. Use helmet, chestplate, leggings, boots, mainhand, offhand, sword, axe, mace, spear, trident, bow, crossbow, shield, fishing_rod, backpack, balloon, pet, trail or tag."
 invalid-color: "<prefix><red><white><input></white> is not a color. Use a hex code like <white>#ff8800</white>."
 not-dyeable: "<prefix><red>That cosmetic can't be dyed."
 dye-applied: "<prefix><green>Dyed to <white><color></white>."
@@ -70,6 +70,18 @@ menu:
   icon-lore:
     - ""
     - "<dark_gray><slot> cosmetic"
+  # Subcategory tabs (see subcategories.yml).
+  subcategory-all: "<white>All"
+  subcategory-more: "<gray>More..."
+  subcategory-lore:
+    - "<gray><count> cosmetic(s)"
+  subcategory-selected:
+    - "<yellow>✔ Showing"
+  subcategory-click:
+    - "<gray>Click to view."
+  # Extra lines on chat tags: how the tag looks in chat.
+  tag-preview:
+    - "<gray>Preview: <tag> <white><player>"
   status-equipped:
     - "<yellow>✔ Equipped"
     - "<gray>Click to take it off."

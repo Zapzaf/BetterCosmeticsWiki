@@ -4,12 +4,13 @@
 #  or "model-data" at your own models.
 #
 #  Common keys
-#    slot:        HELMET | CHESTPLATE | LEGGINGS | BOOTS | MAINHAND | OFFHAND | BACKPACK | BALLOON | PET | TRAIL
-#                 (weapon skins: see weapons.yml)
+#    slot:        HELMET | CHESTPLATE | LEGGINGS | BOOTS | MAINHAND | OFFHAND | BACKPACK | BALLOON | PET | TRAIL | TAG
+#                 (weapon skins: see weapons.yml, fishing rods: fishing_rods.yml, chat tags: tags.yml)
 #    name:        menu name (MiniMessage); defaults to the item name
 #    description: extra lore lines in menus
 #    permission:  defaults to bettercosmetics.cosmetic.<id> (or unlock it with /bcos give <player> <id>)
 #    dyeable:     players can recolor it (leather / potion / firework star items, or colorable particles)
+#    subcategory: the tab it is listed on in menus, e.g. summer_hats (see subcategories.yml)
 #    order:       sort order in menus (lower first)
 #    item:        what is rendered (material, name, lore, model-data, item-model, color, glow, skull-texture...)
 #                 material can be a custom item: nexo:<id>, oraxen:<id>, itemsadder:<ns>:<id>, craftengine:<ns>:<id>
@@ -26,6 +27,7 @@
 # ------------------------------------------------------------- hats
 pumpkin_head:
   slot: HELMET
+  subcategory: spooky_hats
   name: "<#ff9f1c>Pumpkin Head"
   description: ["<gray>A spooky classic."]
   item:
@@ -33,6 +35,7 @@ pumpkin_head:
 
 glass_dome:
   slot: HELMET
+  subcategory: classic_hats
   name: "<aqua>Astronaut Dome"
   description: ["<gray>One small step..."]
   item:
@@ -40,6 +43,7 @@ glass_dome:
 
 royal_crown:
   slot: HELMET
+  subcategory: classic_hats
   name: "<gold>Royal Crown"
   description: ["<gray>Fit for a ruler."]
   item:
@@ -49,6 +53,7 @@ royal_crown:
 
 dyeable_cap:
   slot: HELMET
+  subcategory: classic_hats
   name: "<gradient:#ff5f6d:#ffc371>Painter's Cap</gradient>"
   description: ["<gray>Pick any color you like."]
   dyeable: true

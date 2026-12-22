@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------
+#  Summer hats: an example of a subcategory. These are listed on their
+#  own tab in the hats menu. See subcategories.yml to add your own.
+# ---------------------------------------------------------------
+
+straw_hat:
+  slot: HELMET
+  subcategory: summer_hats
+  name: "<#e8cf7a>Straw Hat"
+  description: ["<gray>Keeps the sun off."]
+  item:
+    material: LEATHER_HELMET
+    color: "#e8cf7a"
+    flags: [HIDE_ATTRIBUTES, HIDE_DYE]
+
+melon_hat:
+  slot: HELMET
+  subcategory: summer_hats
+  name: "<green>Melon Hat"
+  description: ["<gray>Fresh and juicy."]
+  item:
+    material: MELON
+
+coral_hat:
+  slot: HELMET
+  subcategory: summer_hats
+  name: "<#ff6b6b>Coral Hat"
+  description: ["<gray>A souvenir from the reef."]
+  item:
+    material: FIRE_CORAL_BLOCK

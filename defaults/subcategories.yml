@@ -1,0 +1,94 @@
+# ---------------------------------------------------------------
+#  Subcategories: themes inside a menu, shown as tabs in its top row.
+#
+#    Category:    Hats          (the menu, menus/hats.yml)
+#    Subcategory: Summer hats   (a tab with its own pages)
+#
+#  1. Give a cosmetic a subcategory, in any cosmetics/*.yml:
+#
+#       straw_hat:
+#         slot: HELMET
+#         subcategory: summer_hats
+#
+#  2. Optional: add it below to choose its name, icon and order.
+#     Without an entry, "summer_hats" is shown as "Summer hats"
+#     with the icon of its first cosmetic.
+#
+#  A tab only appears in menus that list a cosmetic from it. The "All"
+#  tab always comes first, and also holds cosmetics with no subcategory.
+#  Tabs use slots 1-7 of a menu; change that with "subcategory-slots"
+#  under "cosmetics" in the menu file ([] turns them off).
+#  Open a tab directly with [MENU] hats:summer_hats or /bcos menu hats:summer_hats
+#
+#    name:   MiniMessage
+#    order:  lower first, then alphabetical (default 0)
+#    item:   the tab's icon (any item, custom items included)
+# ---------------------------------------------------------------
+
+# ------------------------------------------------------------- hats
+classic_hats:
+  name: "<gold>Classic hats"
+  order: 1
+  item: { material: GOLDEN_HELMET }
+summer_hats:
+  name: "<yellow>Summer hats"
+  order: 2
+  item: { material: SUNFLOWER }
+spooky_hats:
+  name: "<#ff9f1c>Spooky hats"
+  order: 3
+  item: { material: JACK_O_LANTERN }
+
+# ------------------------------------------------------------- weapons
+swords:
+  name: "<#5ec8f0>Swords"
+  order: 1
+  item: { material: DIAMOND_SWORD }
+axes:
+  name: "<#5ec8f0>Axes"
+  order: 2
+  item: { material: DIAMOND_AXE }
+bows:
+  name: "<#c7b8ff>Bows and crossbows"
+  order: 3
+  item: { material: BOW }
+shields:
+  name: "<gold>Shields"
+  order: 4
+  item: { material: SHIELD }
+fishing_rods:
+  name: "<#4cc9f0>Fishing rods"
+  order: 5
+  item: { material: FISHING_ROD }
+held_items:
+  name: "<light_purple>Held items"
+  order: 6
+  item: { material: ROSE_BUSH }
+
+# ------------------------------------------------------------- trails
+auras:
+  name: "<light_purple>Auras"
+  order: 1
+  item: { material: PINK_PETALS }
+footsteps:
+  name: "<#ff6b35>Footsteps"
+  order: 2
+  item: { material: LEATHER_BOOTS }
+halos:
+  name: "<yellow>Halos"
+  order: 3
+  item: { material: GLOWSTONE_DUST }
+spirals:
+  name: "<aqua>Spirals"
+  order: 4
+  item: { material: AMETHYST_SHARD }
+
+# ------------------------------------------------------------- tags
+ranks:
+  name: "<gold>Rank tags"
+  order: 1
+  item: { material: GOLD_INGOT }
+fun_tags:
+  name: "<green>Fun tags"
+  order: 2
+  item: { material: FIREWORK_ROCKET }

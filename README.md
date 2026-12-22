@@ -35,11 +35,12 @@ supported.
 | Slot | How it is shown |
 |---|---|
 | `HELMET`, `CHESTPLATE`, `LEGGINGS`, `BOOTS`, `MAINHAND`, `OFFHAND` | Fake equipment sent to nearby players, and to the wearer too (`show-own-equipment`): they see it in third person and in their inventory. A `MAINHAND` cosmetic is shown to other players only. The real item stays in the inventory. In creative it shows only over empty slots, and display items are tagged so they can never be taken as real items. Off in spectator; never covers a real elytra or off-hand item, and never shows a pumpkin overlay. Optional "only when the slot is empty" per slot, and enchantment glint copied from the real item. |
-| `SWORD`, `AXE`, `MACE`, `SPEAR`, `TRIDENT`, `BOW`, `CROSSBOW`, `SHIELD` | Weapon skins. Everyone sees the skin in place of the real weapon, only while that kind of weapon is held, in either hand: a sword skin never covers a block, food or a pickaxe. One skin per weapon type can be worn at once, and a skin wins over a `MAINHAND` or `OFFHAND` cosmetic. The real weapon keeps its stats, enchantments and durability. The owner sees the skin in their own hand and hotbar in survival and adventure (`show-own-weapon-skins`), and the real weapon in creative. Shields and banners support `base-color` and `patterns`. |
+| `SWORD`, `AXE`, `MACE`, `SPEAR`, `TRIDENT`, `BOW`, `CROSSBOW`, `SHIELD`, `FISHING_ROD` | Weapon skins. Everyone sees the skin in place of the real weapon, only while that kind of weapon is held, in either hand: a sword skin never covers a block, food or a pickaxe. One skin per weapon type can be worn at once, and a skin wins over a `MAINHAND` or `OFFHAND` cosmetic. The real weapon keeps its stats, enchantments and durability. The owner sees the skin in their own hand and hotbar in survival and adventure (`show-own-weapon-skins`), and the real weapon in creative. Shields and banners support `base-color` and `patterns`. |
 | `BACKPACK` | An item display riding the player, kept on their back. Shown to everyone, its owner included (in third person; `backpack.show-to-owner: false` hides it from the owner). `backpack.gap` (default 0.12 blocks) keeps every backpack slightly off the back so it never sinks into armor. `rotation` turns a backpack around (plain vanilla blocks default to 180 so a chest's latch faces out; custom models default to 0). Hidden while swimming, crawling, gliding, riptiding or sleeping. Grows and shrinks with the scale attribute. |
 | `BALLOON` | A floating item that follows on a lead and bobs gently. Grows and shrinks with the scale attribute. |
 | `PET` | A small companion (a head, block or custom model) that walks beside the player, turns where it goes and hops while moving, or hovers with `float-height`. Optional name tag. No hitbox, AI or health, so it cannot be hurt, pushed or lost. Grows and shrinks with the scale attribute. |
 | `TRAIL` | Particles in four styles: `FEET` (while walking), `AURA`, `HALO`, `SPIRAL`. |
+| `TAG` | A chat tag such as `[LEGEND]`, shown by your chat plugin through `%bettercosmetics_tags%`. See [Chat tags](#chat-tags). |
 
 - **Menus** built from `menus/*.yml`. A menu lists every cosmetic of the slots it names
   automatically, with pages, so a new cosmetic only needs an entry in `cosmetics/`.
@@ -156,6 +157,47 @@ wizard_hat:
 Every option is described at the top of [`cosmetics/starter.yml`](defaults/cosmetics/starter.yml), [`cosmetics/pets.yml`](defaults/cosmetics/pets.yml),
 [`cosmetics/weapons.yml`](defaults/cosmetics/weapons.yml), [`cosmetics/trails.yml`](defaults/cosmetics/trails.yml) and [`menus/hats.yml`](defaults/menus/hats.yml).
 
+### Subcategories
+
+Group cosmetics by theme inside a menu, for example category **Hats**, subcategory **Summer hats**. Each
+subcategory is a tab in the top row of the menu, with its own pages:
+
+```yaml
+straw_hat:
+  slot: HELMET
+  subcategory: summer_hats
+  item:
+    material: LEATHER_HELMET
+```
+
+That is all it needs: the tab is named "Summer hats" and uses its first cosmetic as the icon. Set a
+name, icon and order in [`subcategories.yml`](defaults/subcategories.yml). The "All" tab comes first and also holds cosmetics
+without a subcategory. When there are more tabs than room, the last slot opens the next ones. Tabs use
+slots 1-7 (never one taken by a button); change that with `subcategory-slots` under `cosmetics` in a
+menu file, or `[]` for no tabs. Open a tab directly with `[MENU] hats:summer_hats` or
+`/bcos menu hats:summer_hats`, and show its name in a menu title with `<subcategory>`.
+
+### Chat tags
+
+```yaml
+legend_tag:
+  slot: TAG
+  name: "<gold>Legend"
+  tag: "<dark_gray>[<gradient:#ffd166:#ff7b00>LEGEND</gradient>]"   # MiniMessage, or & codes
+```
+
+Examples are in [`cosmetics/tags.yml`](defaults/cosmetics/tags.yml). Players pick one in `/bcos menu tags` and unlock them like any cosmetic. Install PlaceholderAPI and put
+`%bettercosmetics_tags%` in your chat plugin's format, right before the player's name. Chat plugins
+that use MiniMessage need `%bettercosmetics_tags_minimessage%` instead. The placeholder is empty for
+players without a tag and for players who used `/bcos hide`. `tags.format` in `config.yml` sets what goes
+around a tag, and `tags.enabled: false` turns tags off.
+
+### Fishing rods
+
+Fishing rod skins (`slot: FISHING_ROD`, examples in [`cosmetics/fishing_rods.yml`](defaults/cosmetics/fishing_rods.yml)) are on by default;
+`cosmetics.fishing-rod-skins: false` turns them off. Keep `material: FISHING_ROD` and change the look with
+`item-model` or `model-data`, or the game draws the line from the wrong hand.
+
 ### Backpacks
 
 ```yaml
@@ -210,12 +252,18 @@ four plugins are optional: without them, nothing changes. Built and checked agai
 Oraxen 1.222.1, ItemsAdder API 3.6.3 and CraftEngine 26.11. A version with a different API is
 reported in the console and skipped, and the plugin keeps running.
 
+Custom armor and weapons from these plugins keep their own look when worn or held. Many are built on a
+vanilla base, such as a netherite chestplate or sword, with their own model or armor texture, so a
+cosmetic or weapon skin is not drawn over them (`cosmetics.keep-custom-items: true`). Set it to
+`false` to let cosmetics cover custom items too.
+
 ModelEngine is not supported: its animated, multi-part models cannot be shown as a single item.
 
 ## PlaceholderAPI
 
 `%bettercosmetics_equipped_<slot>%`, `%bettercosmetics_equipped_name_<slot>%`,
 `%bettercosmetics_wearing_<id>%`, `%bettercosmetics_unlocked_<id>%`,
+`%bettercosmetics_tags%` in your chat plugin's format, right before the player's name. Chat plugins
 `%bettercosmetics_hidden%`, `%bettercosmetics_unlocked_count%`, `%bettercosmetics_total_count%`.
 
 ## API
@@ -254,6 +302,11 @@ Replace the jar and restart. Config settings added in a newer version use their 
 add them to `config.yml`; settings you already have are never changed. New default cosmetic and menu
 files are installed automatically, but your own `menus/main.yml` is not edited: when a new menu
 arrives (such as `menus/weapons.yml`), the startup log prints a button to paste into it.
+
+The plugin checks for a newer version every 6 hours (`update-checker` in `config.yml`). When one is
+out, the console says so, and players with `bettercosmetics.update-notify` (ops by default) get a
+message with the download link when they join. The newest version comes from the
+[Spigot page](https://www.spigotmc.org/resources/bettercosmetics.141472/).
 
 ## Support
 

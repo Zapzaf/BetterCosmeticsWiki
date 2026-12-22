@@ -4,9 +4,9 @@
 #  Weapon skins: other players see the skin in place of the real
 #  weapon, only while that kind of weapon is held (in either hand).
 #  The real weapon keeps all its stats, enchantments and durability,
-#  and its owner always sees the real one in their own hand.
+#  and its owner sees the skin too, except in creative.
 #
-#  Slots: SWORD | AXE | MACE | SPEAR | TRIDENT | BOW | CROSSBOW | SHIELD
+#  Slots: SWORD | AXE | MACE | SPEAR | TRIDENT | BOW | CROSSBOW | SHIELD | FISHING_ROD
 #  (SPEAR needs Minecraft 1.21.11+.) A player can wear one skin per slot.
 #
 #  MAINHAND: an item shown in the main hand, like an HMCCosmetics
@@ -23,9 +23,9 @@
 #        material: NETHERITE_SWORD
 #        item-model: "mypack:void_blade"
 #
-#  Bows, crossbows, tridents and shields: keep the same material (BOW,
-#  CROSSBOW, TRIDENT, SHIELD) so drawing, charging, throwing and
-#  blocking still animate. Custom items from Nexo, Oraxen, ItemsAdder
+#  Bows, crossbows, tridents, shields and fishing rods: keep the same material (BOW,
+#  CROSSBOW, TRIDENT, SHIELD, FISHING_ROD) so drawing, charging,
+#  throwing, blocking and casting still animate. Custom items from Nexo, Oraxen, ItemsAdder
 #  and CraftEngine work too (see the header of starter.yml).
 #
 #  copy-enchant-glint in config.yml adds the glint when the real
@@ -35,6 +35,7 @@
 # ------------------------------------------------------------- swords
 blaze_blade:
   slot: SWORD
+  subcategory: swords
   name: "<#ff9f1c>Blaze Blade"
   description: ["<gray>A rod of living flame."]
   item:
@@ -42,6 +43,7 @@ blaze_blade:
 
 breeze_staff:
   slot: SWORD
+  subcategory: swords
   name: "<#9ad1d4>Breeze Staff"
   description: ["<gray>Light as the wind."]
   item:
@@ -49,6 +51,7 @@ breeze_staff:
 
 bone_club:
   slot: SWORD
+  subcategory: swords
   name: "<white>Bone Club"
   description: ["<gray>Simple. Effective."]
   item:
@@ -56,6 +59,7 @@ bone_club:
 
 gilded_blade:
   slot: SWORD
+  subcategory: swords
   name: "<gold>Gilded Blade"
   description: ["<gray>Gold that never dulls."]
   item:
@@ -65,6 +69,7 @@ gilded_blade:
 # ------------------------------------------------------------- axes
 gilded_axe:
   slot: AXE
+  subcategory: axes
   name: "<gold>Gilded Axe"
   item:
     material: GOLDEN_AXE
@@ -73,6 +78,7 @@ gilded_axe:
 # ------------------------------------------------------------- bows
 starlight_bow:
   slot: BOW
+  subcategory: bows
   name: "<#c7b8ff>Starlight Bow"
   description: ["<gray>Shimmers as you draw."]
   item:
@@ -81,6 +87,7 @@ starlight_bow:
 
 starlight_crossbow:
   slot: CROSSBOW
+  subcategory: bows
   name: "<#c7b8ff>Starlight Crossbow"
   item:
     material: CROSSBOW
@@ -89,6 +96,7 @@ starlight_crossbow:
 # ------------------------------------------------------------- shields
 royal_shield:
   slot: SHIELD
+  subcategory: shields
   name: "<gold>Royal Shield"
   description: ["<gray>Blue and gold, fit for a king."]
   item:
@@ -98,6 +106,7 @@ royal_shield:
 
 creeper_shield:
   slot: SHIELD
+  subcategory: shields
   name: "<green>Creeper Shield"
   item:
     material: SHIELD
@@ -106,6 +115,7 @@ creeper_shield:
 
 knight_shield:
   slot: SHIELD
+  subcategory: shields
   name: "<red>Knight's Shield"
   item:
     material: SHIELD
@@ -115,6 +125,7 @@ knight_shield:
 # ------------------------------------------------------------- held items (MAINHAND)
 rose_bouquet:
   slot: MAINHAND
+  subcategory: held_items
   name: "<red>Rose Bouquet"
   description: ["<gray>For someone special."]
   item:
@@ -122,6 +133,7 @@ rose_bouquet:
 
 wizard_wand:
   slot: MAINHAND
+  subcategory: held_items
   name: "<light_purple>Wizard's Wand"
   description: ["<gray>Sparkles, does nothing."]
   item:

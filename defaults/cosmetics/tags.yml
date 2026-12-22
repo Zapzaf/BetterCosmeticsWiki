@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------
+#  Chat tags. A player wears one at a time; open them in game with
+#  /bcos menu tags.
+#
+#  To show them, install PlaceholderAPI and put the placeholder in your
+#  chat plugin's format, for example:
+#
+#    %bettercosmetics_tags%%player_name%: {message}
+#
+#  %bettercosmetics_tags%              color codes most chat plugins read
+#  %bettercosmetics_tags_minimessage%  for chat plugins that use MiniMessage
+#  %bettercosmetics_tags_plain%        no colors
+#
+#  It is empty for players with no tag. A space is added after the tag;
+#  change that with tags.format in config.yml.
+#
+#  tag:          the text shown in chat: MiniMessage, or & codes (&6&l[VIP], &#ff8800)
+#  name:         name in the menu (defaults to the id)
+#  item:         menu icon (defaults to a name tag)
+#  subcategory, description, permission, order: as for any cosmetic
+# ---------------------------------------------------------------
+
+vip_tag:
+  slot: TAG
+  subcategory: ranks
+  name: "<green>VIP"
+  tag: "<dark_gray>[<green>VIP</green>]</dark_gray>"
+
+legend_tag:
+  slot: TAG
+  subcategory: ranks
+  name: "<gold>Legend"
+  tag: "<dark_gray>[</dark_gray><gradient:#ffd166:#ff7b00><bold>LEGEND</bold></gradient><dark_gray>]</dark_gray>"
+
+champion_tag:
+  slot: TAG
+  subcategory: ranks
+  name: "<#5ec8f0>Champion"
+  tag: "<dark_gray>[</dark_gray><gradient:#5ec8f0:#7f5af0>Champion</gradient><dark_gray>]</dark_gray>"
+
+builder_tag:
+  slot: TAG
+  subcategory: fun_tags
+  name: "<yellow>Builder"
+  tag: "<yellow>✎ Builder"
+
+fisher_tag:
+  slot: TAG
+  subcategory: fun_tags
+  name: "<#4cc9f0>Fisher"
+  tag: "<#4cc9f0>~ Fisher ~"
+
+sweetheart_tag:
+  slot: TAG
+  subcategory: fun_tags
+  name: "<#ff8fab>Sweetheart"
+  tag: "<#ff8fab>❤ Sweetheart ❤"

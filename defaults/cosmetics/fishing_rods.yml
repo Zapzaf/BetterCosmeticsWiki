@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------
+#  Fishing rod skins (slot FISHING_ROD), shown in place of a fishing
+#  rod while it is held. The real rod keeps its enchantments and
+#  durability. On by default; turn them off for the whole server with
+#  cosmetics.fishing-rod-skins in config.yml.
+#
+#  Keep "material: FISHING_ROD" and change the look with item-model or
+#  model-data: with another material the game draws the line from the
+#  wrong hand. item-model can also name a vanilla item, as below
+#  (needs Minecraft 1.21.4+).
+# ---------------------------------------------------------------
+
+starlight_rod:
+  slot: FISHING_ROD
+  subcategory: fishing_rods
+  name: "<#c7b8ff>Starlight Rod"
+  description: ["<gray>Glimmers over the water."]
+  item:
+    material: FISHING_ROD
+    glow: true
+
+carrot_rod:
+  slot: FISHING_ROD
+  subcategory: fishing_rods
+  name: "<#ff9f1c>Carrot Rod"
+  description: ["<gray>Fish like vegetables too."]
+  item:
+    material: FISHING_ROD
+    item-model: "minecraft:carrot_on_a_stick"
+
+warped_rod:
+  slot: FISHING_ROD
+  subcategory: fishing_rods
+  name: "<#2cb6a5>Warped Rod"
+  description: ["<gray>Straight from the Nether."]
+  item:
+    material: FISHING_ROD
+    item-model: "minecraft:warped_fungus_on_a_stick"
