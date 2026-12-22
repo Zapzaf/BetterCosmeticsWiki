@@ -14,6 +14,19 @@
 #  It is empty for players with no tag. A space is added after the tag;
 #  change that with tags.format in config.yml.
 #
+#  Nexo images: use the glyph's id, on its own or with text. %nexo_settler%
+#  works too. "name" can also hold a glyph.
+#
+#    settler_tag:
+#      slot: TAG
+#      name: "<gray>Settler"
+#      tag: "<glyph:settler>"
+#
+#  If chat shows <glyph:settler> as text: turn on chat under
+#  Plugin.formatting in Nexo's settings.yml, and give players the glyph's
+#  permission (nexo.glyphs.settler by default). Nexo checks both. Or use
+#  the _minimessage placeholder if your chat plugin reads MiniMessage.
+#
 #  tag:          the text shown in chat: MiniMessage, or & codes (&6&l[VIP], &#ff8800)
 #  name:         name in the menu (defaults to the id)
 #  item:         menu icon (defaults to a name tag)

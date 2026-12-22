@@ -192,6 +192,21 @@ that use MiniMessage need `%bettercosmetics_tags_minimessage%` instead. The plac
 players without a tag and for players who used `/bcos hide`. `tags.format` in `config.yml` sets what goes
 around a tag, and `tags.enabled: false` turns tags off.
 
+**Nexo images:** put the glyph in the tag, alone or with text. `%nexo_settler%` and `<shift:4>` work too:
+
+```yaml
+settler_tag:
+  slot: TAG
+  name: "<gray>Settler"
+  tag: "<glyph:settler>"
+```
+
+The tags menu and `%bettercosmetics_tags_minimessage%` contain the finished image. Color codes cannot
+carry a font, so for a glyph outside the `minecraft:default` font `%bettercosmetics_tags%` contains
+`<glyph:settler>`, which Nexo draws when the message is sent. That needs chat turned on under
+`Plugin.formatting` in Nexo's `settings.yml`, and the player needs the glyph's permission
+(`nexo.glyphs.settler` by default). `%bettercosmetics_tags_plain%` shows the glyph's id as a word.
+
 ### Fishing rods
 
 Fishing rod skins (`slot: FISHING_ROD`, examples in [`cosmetics/fishing_rods.yml`](defaults/cosmetics/fishing_rods.yml)) are on by default;
