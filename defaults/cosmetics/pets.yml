@@ -10,6 +10,21 @@
 #    hop-speed:    how fast it hops
 #    float-height: above 0 the pet hovers this high instead of walking
 #    nametag:      text above the pet (MiniMessage, <player> = owner's name)
+#    nametag-height: how far above its feet the text is
+#
+#  Animated pets (needs ModelEngine 4 or the free BetterModel 2+)
+#    model:        modelengine:<model> or bettermodel:<model>
+#    animations:   names of its animations, if they are not "idle" and "walk"
+#  The model replaces the item, which is still the menu icon and is shown
+#  if the model is missing. scale is then 1 and hop-height 0 by default.
+#
+#    dragon_pet:
+#      slot: PET
+#      name: "<red>Baby Dragon"
+#      model: "bettermodel:baby_dragon"
+#      animations: {idle: idle, walk: walk}
+#      item:
+#        material: DRAGON_HEAD
 #
 #  Pets are display entities: no hitbox, no AI, no health. They can't
 #  be hurt, pushed, leashed or lost, and they never block anything.

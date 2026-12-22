@@ -38,7 +38,7 @@ supported.
 | `SWORD`, `AXE`, `MACE`, `SPEAR`, `TRIDENT`, `BOW`, `CROSSBOW`, `SHIELD`, `FISHING_ROD` | Weapon skins. Everyone sees the skin in place of the real weapon, only while that kind of weapon is held, in either hand: a sword skin never covers a block, food or a pickaxe. One skin per weapon type can be worn at once, and a skin wins over a `MAINHAND` or `OFFHAND` cosmetic. The real weapon keeps its stats, enchantments and durability. The owner sees the skin in their own hand and hotbar in survival and adventure (`show-own-weapon-skins`), and the real weapon in creative. Shields and banners support `base-color` and `patterns`. |
 | `BACKPACK` | An item display riding the player, kept on their back. Shown to everyone, its owner included (in third person; `backpack.show-to-owner: false` hides it from the owner). `backpack.gap` (default 0.12 blocks) keeps every backpack slightly off the back so it never sinks into armor. `rotation` turns a backpack around (plain vanilla blocks default to 180 so a chest's latch faces out; custom models default to 0). Hidden while swimming, crawling, gliding, riptiding or sleeping. Grows and shrinks with the scale attribute. |
 | `BALLOON` | A floating item that follows on a lead and bobs gently. Grows and shrinks with the scale attribute. |
-| `PET` | A small companion (a head, block or custom model) that walks beside the player, turns where it goes and hops while moving, or hovers with `float-height`. Optional name tag. No hitbox, AI or health, so it cannot be hurt, pushed or lost. Grows and shrinks with the scale attribute. |
+| `PET` | A small companion (a head, block or custom model) that walks beside the player, turns where it goes and hops while moving, or hovers with `float-height`. Optional name tag. Can be an animated ModelEngine or BetterModel model. No hitbox, AI or health, so it cannot be hurt, pushed or lost. Grows and shrinks with the scale attribute. |
 | `TRAIL` | Particles in four styles: `FEET` (while walking), `AURA`, `HALO`, `SPIRAL`. |
 | `TAG` | A chat tag such as `[LEGEND]`, shown by your chat plugin through `%bettercosmetics_tags%`. See [Chat tags](#chat-tags). |
 
@@ -273,7 +273,33 @@ vanilla base, such as a netherite chestplate or sword, with their own model or a
 cosmetic or weapon skin is not drawn over them (`cosmetics.keep-custom-items: true`). Set it to
 `false` to let cosmetics cover custom items too.
 
-ModelEngine is not supported: its animated, multi-part models cannot be shown as a single item.
+## Animated pets (ModelEngine and BetterModel)
+
+A pet can be an animated model instead of an item. Install
+[BetterModel](https://modrinth.com/plugin/bettermodel) (free) or ModelEngine, put your Blockbench model
+in it, and name the model in the pet. MythicMobs is not needed:
+
+```yaml
+dragon_pet:
+  slot: PET
+  name: "<red>Baby Dragon"
+  model: "modelengine:baby_dragon"   # or bettermodel:baby_dragon
+  animations:                        # only if they have other names
+    idle: idle
+    walk: walk
+  scale: 1.0
+  nametag: "<gold><player>'s Dragon"
+  nametag-height: 1.5
+  item:                              # the menu icon
+    material: DRAGON_HEAD
+```
+
+The pet plays `idle` while resting and `walk` while moving. BetterCosmetics still does the following,
+turning and hiding, and the pet has no hitbox. If the plugin or model is missing, the console says so
+and the pet shows its `item`. After a model reload the pets update by themselves.
+
+Only pets can be animated models, they cannot be ridden, and dyes do not color them. Built against
+ModelEngine R4.0.9 to R4.2.0 and BetterModel 2.2.0 to 3.8.0. Both are optional.
 
 ## PlaceholderAPI
 
