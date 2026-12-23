@@ -28,6 +28,10 @@ storage:
 # small mistakes such as tabs. Your own values are never changed, and the old file is kept in backups/.
 update-files: true
 
+# On every start and /bcos reload, put back default menus and sample cosmetics that are missing. Files that
+# exist are never changed. Set false to keep samples you deleted away.
+restore-default-files: true
+
 # Menu opened by /bcos with no arguments (file name in menus/ without .yml).
 default-menu: main
 

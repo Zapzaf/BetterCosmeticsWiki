@@ -345,6 +345,8 @@ Replace the jar and restart. Your files are brought up to date by themselves, at
 
 - `config.yml` and `messages.yml` get the options they are missing, with their comments.
 - New example files are added, and `menus/main.yml` gets the buttons of new features. Each is added once, in a free slot, so a button you remove stays removed.
+- Default menus and sample cosmetics that are missing are put back. To keep samples you deleted away, set
+  `restore-default-files: false` in `config.yml`.
 - Small mistakes are repaired: tabs, and numbers or true/false in quotes. Anything else is reported in
   the console with the file and line, and the file is left alone.
 
