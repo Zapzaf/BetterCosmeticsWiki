@@ -78,9 +78,12 @@ cosmetics:
   # Players see their own weapon skins in their hand and hotbar (survival and adventure only; needs
   # show-own-equipment). The real weapon is still what gets used: the skin only changes how it looks.
   show-own-weapon-skins: true
-  # Armor and weapons from Nexo, Oraxen, ItemsAdder or CraftEngine keep their own look: a cosmetic or
-  # weapon skin is not drawn over them. Set to false to let cosmetics cover custom items too.
+  # Armor from Nexo, Oraxen, ItemsAdder or CraftEngine keeps its own look: armor and hand cosmetics are
+  # not drawn over custom items. Set to false to let them cover custom items too.
   keep-custom-items: true
+  # The same for weapon skins. false = a sword skin also covers a custom sword (any custom item made from
+  # a sword). true = custom weapons and fishing rods keep their own look.
+  keep-custom-weapons: false
   # Fishing rod skins (slot FISHING_ROD). false = not shown on held rods and not listed in menus.
   fishing-rod-skins: true
   # Show the enchantment glint on a cosmetic when the real item underneath is enchanted.

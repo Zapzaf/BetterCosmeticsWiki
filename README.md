@@ -268,10 +268,14 @@ four plugins are optional: without them, nothing changes. Built and checked agai
 Oraxen 1.222.1, ItemsAdder API 3.6.3 and CraftEngine 26.11. A version with a different API is
 reported in the console and skipped, and the plugin keeps running.
 
-Custom armor and weapons from these plugins keep their own look when worn or held. Many are built on a
-vanilla base, such as a netherite chestplate or sword, with their own model or armor texture, so a
-cosmetic or weapon skin is not drawn over them (`cosmetics.keep-custom-items: true`). Set it to
-`false` to let cosmetics cover custom items too.
+Custom armor from these plugins keeps its own look when worn. Much of it is built on a vanilla base,
+such as a netherite chestplate, with its own model or armor texture, so armor and hand cosmetics are not
+drawn over custom items (`cosmetics.keep-custom-items: true`). Set it to `false` to let them cover
+custom items too.
+
+Weapon skins do cover custom weapons: a sword skin shows on any custom item whose `material` is a sword.
+Set `cosmetics.keep-custom-weapons: true` to let custom weapons and fishing rods keep their own look.
+A custom weapon made from another material, such as `PAPER` or `STICK`, gets no skin.
 
 ## Animated pets (ModelEngine and BetterModel)
 
