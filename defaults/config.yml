@@ -101,6 +101,9 @@ backpack:
   # Whether players see their own backpack (in third person, F5). Other players always see it.
   # Each cosmetic can override this with "show-to-owner".
   show-to-owner: true
+  # Players see their own backpack in third person (F5) only, so a big one never blocks their view in first
+  # person. It can still show there while looking well up. Other players always see it.
+  hide-in-first-person: true
   # Extra space, in blocks, between the back and every backpack so it never sinks into armor or a
   # chestplate. Added on top of each backpack's own offset. 0 = flat against the back.
   gap: 0.12
